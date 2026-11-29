@@ -279,5 +279,9 @@ render();
 </script>
 <script data-goatcounter="https://waytoeurope.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+<script>
+(function(){var l=document.getElementById("list");function mark(){l.querySelectorAll(".st.open").forEach(function(s){if(s.dataset.m)return;var m=s.textContent.match(/(\d\d)\.(\d\d)\.(\d{4})/);if(!m)return;var days=Math.ceil((new Date(m[3],m[2]-1,m[1])-new Date().setHours(0,0,0,0))/864e5);if(days>=0&&days<=7){s.dataset.m=1;s.insertAdjacentHTML("beforebegin",'<span class="st" style="color:#d93025">Tezliklə bağlanır ('+(days===0?"bu gün son gün":days+" gün qalıb")+')</span>')}})}
+new MutationObserver(mark).observe(l,{childList:true});mark()})();
+</script>
 </body>
 </html>

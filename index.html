@@ -84,6 +84,8 @@ header{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-
 .hero .sub{color:#dbe4ff;font-size:19px}
 :root:root .hero .cta{background:#f2b705;color:#14213d}
 .hero .chip{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+@media (prefers-reduced-motion:no-preference){.hero::after{animation:spinStars 60s linear infinite}}
+@keyframes spinStars{from{transform:translateY(-50%) rotate(0deg)}to{transform:translateY(-50%) rotate(360deg)}}
 .card,.box{border-radius:28px;box-shadow:0 10px 32px rgba(20,33,61,.07)}
 .card{position:relative;overflow:hidden;padding-top:26px}
 .card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#1b3f94,#f2b705)}

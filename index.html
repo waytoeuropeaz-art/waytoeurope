@@ -199,7 +199,7 @@ footer{padding:26px 0 32px;color:var(--mute);font-size:14px}
 <footer><div class="w">© waytoeurope.az. Rəsmi Avropa İttifaqı saytı deyil. Şərtləri youth.europa.eu/solidarity saytında yoxla.</div></footer>
 
 <script>
-var COUNTRY={tr:"Türkiye",ro:"Rumıniya",at:"Avstriya",es:"İspaniya",it:"İtaliya",si:"Sloveniya",pl:"Polşa",be:"Belçika",fr:"Fransa",gb:"Böyük Britaniya"};
+var COUNTRY={tr:"Türkiye",ro:"Rumıniya",at:"Avstriya",es:"İspaniya",it:"İtaliya",si:"Sloveniya",pl:"Polşa",be:"Belçika",fr:"Fransa",de:"Almaniya",gb:"Böyük Britaniya"};
 var V={h:function(a,b,c){return '<rect width="30" height="20" fill="'+a+'"/>'},};
 function tri(a,b,c){return '<rect width="10" height="20" fill="'+a+'"/><rect x="10" width="10" height="20" fill="'+b+'"/><rect x="20" width="10" height="20" fill="'+c+'"/>'}
 function hor(a,b,c){return '<rect width="30" height="7" fill="'+a+'"/><rect y="7" width="30" height="6.5" fill="'+b+'"/><rect y="13.5" width="30" height="6.5" fill="'+c+'"/>'}
@@ -210,6 +210,7 @@ ro:tri("#002b7f","#fcd116","#ce1126"),it:tri("#009246","#fff","#ce2b37"),fr:tri(
 at:'<rect width="30" height="20" fill="#ed2939"/><rect y="6.6" width="30" height="6.8" fill="#fff"/>',
 es:'<rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/>',
 si:hor("#fff","#005da4","#ed1c24"),
+de:hor("#000","#dd0000","#ffce00"),
 pl:'<rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#dc143c"/>'};
 var PROJECTS=[];
 function P(cc,city,title,from,to,deadline,x){PROJECTS.push({id:cc+"|"+title+"|"+from,cc:cc,city:city,title:title,from:from,to:to,deadline:deadline,x:x||{}})}
@@ -224,6 +225,7 @@ P("tr","Merkez","AGESDER Volunteers - TR.2027.04.S.1","20.04.2027","17.06.2027",
 P("tr","Merkez","AGESDER Volunteers - TR.2027.02.S.1","17.02.2027","16.04.2027","31.12.2026",{link:"https://youth.europa.eu/solidarity/opportunity/54038_en"});
 P("tr","Merkez","AGESDER Volunteers - TR.2027.03.S.1","04.03.2027","01.05.2027","31.12.2026",{link:"https://youth.europa.eu/solidarity/opportunity/54037_en"});
 P("at","Graz","Volunteer at Community Centres - JUKUS","01.03.2027","28.02.2028","06.12.2026",{link:"https://youth.europa.eu/solidarity/opportunity/55189_en"});
+P("de","Weimar","Europa Begegnen / Meeting Europe (EJBW Weimar)","01.10.2027","30.09.2028","01.02.2027",{link:"https://youth.europa.eu/solidarity/opportunity/55377_en",notes:["Alman dilini bilmək üstünlükdür"]});
 P("es","Gandia","SUPPORTING LOCAL COMMUNITIES: ASMISAF/AUNA Inclusión","01.01.2027","01.01.2028","",{link:"https://youth.europa.eu/solidarity/opportunity/38973_en"});
 P("ro","","Heritage Revised — New Media Approaches to Heritage Awareness in Youth Work","23.08.2027","29.08.2027","31.05.2027",{type:"Erasmus+",noAge:true,link:"http://trainings.salto-youth.net/15241",notes:["İştirak haqqı: 70 avro"]});
 P("pl","Warsaw","From Lived Experience to Opportunity, Knowledge and Action: European Dialogue & Capacity-Building Forum 2027","23.04.2027","24.04.2027","09.03.2027",{type:"SALTO",noAge:true,link:"https://www.salto-youth.net/tools/european-training-calendar/training/from-lived-experience-to-opportunity-knowledge-and-action-european-dialogue-capacity-building-forum-2027.15346/",notes:["İştirak haqqı: 30-150 avro"]});

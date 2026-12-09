@@ -261,4 +261,8 @@ try{if(localStorage.getItem("theme")==="light")document.documentElement.setAttri
 render();
 </script>
 </body>
+<script>
+(function(){var l=document.getElementById("list");function fix(){l.querySelectorAll(".wh b").forEach(function(b){if(b.textContent==="bu gün qalıb")b.textContent="Bu gün bitir"})}
+new MutationObserver(fix).observe(l,{childList:true});fix()})();
+</script>
 </html>

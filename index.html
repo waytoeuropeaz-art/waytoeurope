@@ -288,7 +288,7 @@ function dt(x){var p=x.split(".");return new Date(+p[2],p[1]-1,+p[0])}
 function left(p){return p.deadline?Math.ceil((dt(p.deadline)-T0)/864e5):9999}
 PROJECTS=PROJECTS.filter(function(p){return left(p)>=0});
 PROJECTS.sort(function(a,b){return left(a)-left(b)});
-var seen=[];PROJECTS.slice().sort(function(a,b){return COUNTRY[a.cc].localeCompare(COUNTRY[b.cc],"az")}).forEach(function(p){if(seen.indexOf(p.cc)<0){seen.push(p.cc);var o=document.createElement("option");o.value=p.cc;o.textContent=COUNTRY[p.cc];$("c").appendChild(o)}});
+Object.keys(COUNTRY).sort(function(a,b){return COUNTRY[a].localeCompare(COUNTRY[b],"az")}).forEach(function(cc){var o=document.createElement("option");o.value=cc;o.textContent=COUNTRY[cc];$("c").appendChild(o)});
 $("cnt").textContent=PROJECTS.length+" açıq elan. Ən tezi bağlanan yuxarıdadır.";
 function dayw(n){return n===0?"bu gün":n+" gün"}
 function flag(cc){return '<svg viewBox="0 0 30 20" width="22" height="15" aria-hidden="true">'+FLAG[cc]+"</svg>"}

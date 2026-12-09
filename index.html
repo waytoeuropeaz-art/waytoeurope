@@ -312,4 +312,12 @@ render();
 (function(){var l=document.getElementById("list");function fix(){l.querySelectorAll(".wh b").forEach(function(b){if(b.textContent==="bu gün qalıb")b.textContent="Bu gün bitir"})}
 new MutationObserver(fix).observe(l,{childList:true});fix()})();
 </script>
+<script>
+(function(){
+  var l=document.querySelector('link[rel="icon"]');
+  var src=document.querySelector('.logo img').src;
+  l.type="image/jpeg";
+  l.href=src;
+})();
+</script>
 </html>

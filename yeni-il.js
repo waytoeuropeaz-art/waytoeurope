@@ -32,7 +32,7 @@ var header=q("header"),logo=q(".logo"),hero=q(".hero"),footW=q("footer .w"),h1=q
 var hat='<svg class="hat" viewBox="0 0 34 26" aria-hidden="true"><path d="M3 22C6 8 16 2 28 5c-2 5-3 11-3 17z" fill="#e0263f"/><rect x="1" y="19" width="26" height="6" rx="3" fill="#fff"/><circle cx="29" cy="5" r="4" fill="#fff"/></svg>';
 if(logo)logo.insertAdjacentHTML("beforeend",hat);
 
-if(header)header.insertAdjacentHTML("afterend",'<div class="ny"><div class="w"><b id="nyt">🎄 Yeni ilə qədər:</b><div class="cd" id="cd"></div><button id="snowBtn" type="button">❄ Qarı söndür</button></div></div><canvas id="snow" aria-hidden="true"></canvas>');
+if(header)header.insertAdjacentHTML("afterend",'<div class="ny"><div class="w"><b id="nyt"></b><div class="cd" id="cd"></div><button id="snowBtn" type="button">❄ Qarı söndür</button></div></div><canvas id="snow" aria-hidden="true"></canvas>');
 
 var gar=`<svg class="gar" viewBox="-200 0 1600 170" aria-hidden="true">
 <g fill="none" stroke-linecap="round">

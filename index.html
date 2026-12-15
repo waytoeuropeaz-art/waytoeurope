@@ -200,65 +200,76 @@ footer{padding:26px 0 32px;color:var(--mute);font-size:14px}
 
 <script>
 var COUNTRY={
-al:"Albaniya",ad:"Andorra",at:"Avstriya",be:"Belçika",ba:"Bosniya və Herseqovina",bg:"Bolqarıstan",by:"Belarus",
-ch:"İsveçrə",cy:"Kipr",cz:"Çexiya",de:"Almaniya",dk:"Danimarka",ee:"Estoniya",es:"İspaniya",fi:"Finlandiya",fr:"Fransa",
-gb:"Böyük Britaniya",ge:"Gürcüstan",gr:"Yunanıstan",hr:"Xorvatiya",hu:"Macarıstan",ie:"İrlandiya",is:"İslandiya",it:"İtaliya",
-xk:"Kosovo",li:"Lixtenşteyn",lt:"Litva",lu:"Lüksemburq",lv:"Latviya",mc:"Monako",md:"Moldova",me:"Monteneqro",mk:"Şimali Makedoniya",
-mt:"Malta",nl:"Niderland",no:"Norveç",pl:"Polşa",pt:"Portuqaliya",ro:"Rumıniya",rs:"Serbiya",ru:"Rusiya",se:"İsveç",
-si:"Sloveniya",sk:"Slovakiya",sm:"San-Marino",tr:"Türkiye",ua:"Ukrayna",va:"Vatikan"};
-var V={h:function(a,b,c){return '<rect width="30" height="20" fill="'+a+'"/>'},};
+ad:"Andorra",al:"Albaniya",at:"Avstriya",ba:"Bosniya və Herseqovina",
+be:"Belçika",bg:"Bolqarıstan",by:"Belarus",ch:"İsveçrə",
+cy:"Kipr",cz:"Çexiya",de:"Almaniya",dk:"Danimarka",
+ee:"Estoniya",es:"İspaniya",fi:"Finlandiya",fr:"Fransa",
+gb:"Böyük Britaniya",ge:"Gürcüstan",gr:"Yunanıstan",hr:"Xorvatiya",
+hu:"Macarıstan",ie:"İrlandiya",is:"İslandiya",it:"İtaliya",
+li:"Lixtenşteyn",lt:"Litva",lu:"Lüksemburq",lv:"Latviya",
+mc:"Monako",md:"Moldova",me:"Monteneqro",mk:"Şimali Makedoniya",
+mt:"Malta",nl:"Niderland",no:"Norveç",pl:"Polşa",
+pt:"Portuqaliya",ro:"Rumıniya",rs:"Serbiya",ru:"Rusiya",
+se:"İsveç",si:"Sloveniya",sk:"Slovakiya",sm:"San-Marino",
+tr:"Türkiye",ua:"Ukrayna",va:"Vatikan",xk:"Kosovo"};
+
 function tri(a,b,c){return '<rect width="10" height="20" fill="'+a+'"/><rect x="10" width="10" height="20" fill="'+b+'"/><rect x="20" width="10" height="20" fill="'+c+'"/>'}
-function hor(a,b,c){return '<rect width="30" height="7" fill="'+a+'"/><rect y="7" width="30" height="6.5" fill="'+b+'"/><rect y="13.5" width="30" height="6.5" fill="'+c+'"/>'}
+function hor(a,b,c){var h=20/3;return '<rect width="30" height="'+h+'" fill="'+a+'"/><rect y="'+h+'" width="30" height="'+h+'" fill="'+b+'"/><rect y="'+2*h+'" width="30" height="'+h+'" fill="'+c+'"/>'}
 function hor2(a,b){return '<rect width="30" height="10" fill="'+a+'"/><rect y="10" width="30" height="10" fill="'+b+'"/>'}
 function nordic(bg,c1,c2){var s='<rect width="30" height="20" fill="'+bg+'"/><rect x="8" width="5" height="20" fill="'+c1+'"/><rect y="7.5" width="30" height="5" fill="'+c1+'"/>';if(c2)s+='<rect x="9.2" width="2.6" height="20" fill="'+c2+'"/><rect y="8.7" width="30" height="2.6" fill="'+c2+'"/>';return s}
 function greece(){var s='<rect width="30" height="20" fill="#0d5eaf"/>',i;for(i=1;i<9;i+=2)s+='<rect y="'+(i*20/9)+'" width="30" height="'+(20/9)+'" fill="#fff"/>';return s+'<rect width="11.1" height="11.1" fill="#0d5eaf"/><rect x="4.45" width="2.2" height="11.1" fill="#fff"/><rect y="4.45" width="11.1" height="2.2" fill="#fff"/>'}
+function croatia(){var s=hor("#f00","#fff","#171796")+'<path d="M12 5h6v5c0 2-3 3.5-3 3.5S12 12 12 10z" fill="#fff" stroke="#171796" stroke-width=".4"/>',i,j;for(i=0;i<5;i++)for(j=0;j<4;j++)if((i+j)%2===0)s+='<rect x="'+(12+i*1.2)+'" y="'+(5+j*1.25)+'" width="1.2" height="1.25" fill="#f00"/>';return s}
+
 var FLAG={
-gb:'<rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6"/><path d="M15 0V20M0 10H30" stroke="#c8102e" stroke-width="3.6"/>',
-tr:'<rect width="30" height="20" fill="#e30a17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.4" cy="10" r="4" fill="#e30a17"/><polygon points="17.5,7.8 18.2,9.5 20,9.5 18.6,10.6 19.1,12.3 17.5,11.3 15.9,12.3 16.4,10.6 15,9.5 16.8,9.5" fill="#fff"/>',
-ro:tri("#002b7f","#fcd116","#ce1126"),it:tri("#009246","#fff","#ce2b37"),fr:tri("#0055a4","#fff","#ef4135"),be:tri("#000","#fdda24","#ef3340"),
-at:'<rect width="30" height="20" fill="#ed2939"/><rect y="6.6" width="30" height="6.8" fill="#fff"/>',
-es:'<rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/>',
-si:hor("#fff","#005da4","#ed1c24"),
+ad:tri("#10069f","#fedf00","#d50032")+'<rect x="12.6" y="7" width="4.8" height="6" rx=".8" fill="#d50032" stroke="#fedf00" stroke-width=".4"/>',
+al:'<rect width="30" height="20" fill="#e41e20"/><g fill="#000"><circle cx="13" cy="6" r="1.2"/><circle cx="17" cy="6" r="1.2"/><path d="M6 6l5 1.5 1-1.5 1 3h4l1-3 1 1.5 5-1.5-2 4.5-3 1 .5 2-3.5 3-3.5-3 .5-2-3-1z"/></g>',
+at:hor("#ed2939","#fff","#ed2939"),
+ba:'<rect width="30" height="20" fill="#002395"/><polygon points="7,0 23,0 23,16" fill="#fecb00"/><g fill="#fff"><circle cx="8" cy="1" r=".9"/><circle cx="10.5" cy="3.5" r=".9"/><circle cx="13" cy="6" r=".9"/><circle cx="15.5" cy="8.5" r=".9"/><circle cx="18" cy="11" r=".9"/><circle cx="20.5" cy="13.5" r=".9"/></g>',
+be:tri("#000","#fdda24","#ef3340"),
+bg:hor("#fff","#00966e","#d62612"),
+by:'<rect width="30" height="20" fill="#c8313e"/><rect y="13.4" width="30" height="6.6" fill="#4aa657"/><rect width="3.6" height="20" fill="#fff"/><path d="M1.8 1v18M.6 4l1.2 1.5L3 4M.6 10l1.2 1.5L3 10M.6 16l1.2 1.5L3 16" stroke="#c8313e" stroke-width=".9" fill="none"/>',
+ch:'<rect width="30" height="20" fill="#d52b1e"/><rect x="12.5" y="4" width="5" height="12" fill="#fff"/><rect x="9" y="7.5" width="12" height="5" fill="#fff"/>',
+cy:'<rect width="30" height="20" fill="#fff"/><ellipse cx="15" cy="8.5" rx="7.5" ry="3.6" fill="#d57800"/><path d="M9 14.5c3 2 9 2 12 0" stroke="#4e8b3a" stroke-width="1.2" fill="none"/>',
+cz:hor2("#fff","#d7141a")+'<polygon points="0,0 15,10 0,20" fill="#11457e"/>',
 de:hor("#000","#dd0000","#ffce00"),
-pl:'<rect width="30" height="10" fill="#fff"/><rect y="10" width="30" height="10" fill="#dc143c"/>'};
-FLAG.nl=hor("#ae1c28","#fff","#21468b");
-/* Digər Avropa ölkələrinin bayraqları */
-FLAG.al='<rect width="30" height="20" fill="#e41e20"/><path d="M15 4l2 2 3-1-1 3 3 2-3 1 1 4-3-1-2 2-2-2-3 1 1-4-3-1 3-2-1-3 3 1z" fill="#000"/>';
-FLAG.ad=tri("#10069f","#fedf00","#d50032")+'<rect x="13" y="7" width="4" height="6" rx="1" fill="#d50032" opacity=".85"/>';
-FLAG.ba='<rect width="30" height="20" fill="#002395"/><polygon points="8,0 24,0 24,16" fill="#fecb00"/><g fill="#fff"><circle cx="5" cy="2" r="1"/><circle cx="8.5" cy="5.5" r="1"/><circle cx="12" cy="9" r="1"/><circle cx="15.5" cy="12.5" r="1"/><circle cx="19" cy="16" r="1"/></g>';
-FLAG.bg=hor("#fff","#00966e","#d62612");
-FLAG.by='<rect width="30" height="20" fill="#c8313e"/><rect y="13.4" width="30" height="6.6" fill="#4aa657"/><rect width="3.6" height="20" fill="#fff"/><path d="M1.8 1v18M0.6 4l1.2 1.5L3 4M0.6 10l1.2 1.5L3 10M0.6 16l1.2 1.5L3 16" stroke="#c8313e" stroke-width=".9" fill="none"/>';
-FLAG.ch='<rect width="30" height="20" fill="#d52b1e"/><rect x="13" y="4" width="4" height="12" fill="#fff"/><rect x="9" y="8" width="12" height="4" fill="#fff"/>';
-FLAG.cy='<rect width="30" height="20" fill="#fff"/><ellipse cx="15" cy="8.5" rx="7.5" ry="3.6" fill="#d57800"/><path d="M9 14.5c3 2 9 2 12 0" stroke="#4e8b3a" stroke-width="1.2" fill="none"/>';
-FLAG.cz=hor2("#fff","#d7141a")+'<polygon points="0,0 15,10 0,20" fill="#11457e"/>';
-FLAG.dk=nordic("#c8102e","#fff");
-FLAG.ee=hor("#0072ce","#000","#fff");
-FLAG.fi='<rect width="30" height="20" fill="#fff"/><rect x="8" width="5" height="20" fill="#003580"/><rect y="7.5" width="30" height="5" fill="#003580"/>';
-FLAG.ge='<rect width="30" height="20" fill="#fff"/><rect x="13" width="4" height="20" fill="#f00"/><rect y="8" width="30" height="4" fill="#f00"/><g stroke="#f00" stroke-width="1"><path d="M6.5 2.5v4M4.5 4.5h4"/><path d="M23.5 2.5v4M21.5 4.5h4"/><path d="M6.5 13.5v4M4.5 15.5h4"/><path d="M23.5 13.5v4M21.5 15.5h4"/></g>';
-FLAG.gr=greece();
-FLAG.hr=hor("#f00","#fff","#171796")+'<rect x="12.5" y="6" width="5" height="6" fill="#f00" stroke="#171796" stroke-width=".6"/>';
-FLAG.hu=hor("#ce2939","#fff","#477050");
-FLAG.ie=tri("#169b62","#fff","#ff883e");
-FLAG.is='<rect width="30" height="20" fill="#02529c"/><rect x="7" width="5" height="20" fill="#fff"/><rect y="7.5" width="30" height="5" fill="#fff"/><rect x="8.3" width="2.4" height="20" fill="#dc1e35"/><rect y="8.8" width="30" height="2.4" fill="#dc1e35"/>';
-FLAG.xk='<rect width="30" height="20" fill="#244aa5"/><path d="M10 12l3-3 3 1 3-2 2 2-1 3-4 2-4-1z" fill="#d0a650"/><g fill="#fff"><circle cx="8" cy="5" r=".9"/><circle cx="11.5" cy="3.8" r=".9"/><circle cx="15" cy="3.3" r=".9"/><circle cx="18.5" cy="3.8" r=".9"/><circle cx="22" cy="5" r=".9"/></g>';
-FLAG.li=hor2("#002b7f","#ce1126")+'<rect x="5" y="2.5" width="4" height="3.5" fill="#ffd83d"/>';
-FLAG.lt=hor("#fdb913","#006a44","#c1272d");
-FLAG.lu=hor("#ed2939","#fff","#00a1de");
-FLAG.lv='<rect width="30" height="20" fill="#9e3039"/><rect y="8" width="30" height="4" fill="#fff"/>';
-FLAG.mc=hor2("#ce1126","#fff");
-FLAG.md=tri("#0046ae","#ffd200","#cc092f")+'<ellipse cx="15" cy="10" rx="2.2" ry="3" fill="#a0522d"/>';
-FLAG.me='<rect width="30" height="20" fill="#d4af37"/><rect x="1" y="1" width="28" height="18" fill="#c40308"/><circle cx="15" cy="10" r="3" fill="#d4af37"/>';
-FLAG.mk='<rect width="30" height="20" fill="#d82126"/><g stroke="#f8e92e" stroke-width="1.6"><path d="M15 10L0 0M15 10L30 0M15 10L0 20M15 10L30 20M15 10V0M15 10V20M15 10H0M15 10H30"/></g><circle cx="15" cy="10" r="3.4" fill="#d82126" stroke="#f8e92e" stroke-width="1"/>';
-FLAG.mt='<rect width="15" height="20" fill="#fff"/><rect x="15" width="15" height="20" fill="#cf142b"/><path d="M4 2.5h3v1.8h1.8v3H7v1.8H4V7.3H2.2v-3H4z" fill="#bbb"/>';
-FLAG.no='<rect width="30" height="20" fill="#ba0c2f"/><rect x="7" width="5" height="20" fill="#fff"/><rect y="7.5" width="30" height="5" fill="#fff"/><rect x="8.2" width="2.6" height="20" fill="#00205b"/><rect y="8.7" width="30" height="2.6" fill="#00205b"/>';
-FLAG.pt='<rect width="30" height="20" fill="#f00"/><rect width="12" height="20" fill="#060"/><circle cx="12" cy="10" r="3.4" fill="#ffe000"/><circle cx="12" cy="10" r="1.7" fill="#fff" stroke="#f00" stroke-width=".6"/>';
-FLAG.rs=hor("#c6363c","#0c4076","#fff");
-FLAG.ru=hor("#fff","#0039a6","#d52b1e");
-FLAG.se='<rect width="30" height="20" fill="#006aa7"/><rect x="8" width="4" height="20" fill="#fecc00"/><rect y="8" width="30" height="4" fill="#fecc00"/>';
-FLAG.sk=hor("#fff","#0b4ea2","#ee1c25")+'<path d="M7 4h8v6c0 3-4 5-4 5s-4-2-4-5z" fill="#ee1c25" stroke="#fff" stroke-width=".6"/><path d="M11 6v7M8.6 8h4.8M9 10h4" stroke="#fff" stroke-width=".9"/>';
-FLAG.sm=hor2("#fff","#5eb6e4")+'<circle cx="15" cy="10" r="2" fill="#f2c200"/>';
-FLAG.ua=hor2("#0057b7","#ffd700");
-FLAG.va='<rect width="15" height="20" fill="#ffe000"/><rect x="15" width="15" height="20" fill="#fff"/><path d="M19 6l5 6M24 6l-5 6" stroke="#9a9a9a" stroke-width="1.3"/>';
+dk:nordic("#c8102e","#fff"),
+ee:hor("#0072ce","#000","#fff"),
+es:'<rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/><rect x="7" y="8" width="1" height="5" fill="#d9d9d9" stroke="#aa151b" stroke-width=".25"/><rect x="13" y="8" width="1" height="5" fill="#d9d9d9" stroke="#aa151b" stroke-width=".25"/><path d="M8.7 6.2l.8.8.9-1 .9 1 .9-1 .8 1 .9-.8v1.5H8.7z" fill="#d4a017" stroke="#8a5a00" stroke-width=".25"/><path d="M8.5 8.4h4v3c0 1.5-2 2.5-2 2.5s-2-1-2-2.5z" fill="#aa151b" stroke="#7a4b00" stroke-width=".35"/><rect x="9.2" y="9.2" width="1.1" height="1.1" fill="#f1bf00"/><rect x="10.7" y="10.6" width="1.1" height="1.1" fill="#fff"/>',
+fi:nordic("#fff","#003580"),
+fr:tri("#0055a4","#fff","#ef4135"),
+gb:'<rect width="30" height="20" fill="#012169"/><path d="M0 0L30 20M30 0L0 20" stroke="#fff" stroke-width="4"/><path d="M0 0L30 20M30 0L0 20" stroke="#c8102e" stroke-width="1.6"/><path d="M15 0V20M0 10H30" stroke="#fff" stroke-width="6"/><path d="M15 0V20M0 10H30" stroke="#c8102e" stroke-width="3.6"/>',
+ge:'<rect width="30" height="20" fill="#fff"/><rect x="13" width="4" height="20" fill="#f00"/><rect y="8" width="30" height="4" fill="#f00"/><g stroke="#f00" stroke-width="1"><path d="M6.5 2.5v4M4.5 4.5h4"/><path d="M23.5 2.5v4M21.5 4.5h4"/><path d="M6.5 13.5v4M4.5 15.5h4"/><path d="M23.5 13.5v4M21.5 15.5h4"/></g>',
+gr:greece(),
+hr:croatia(),
+hu:hor("#ce2939","#fff","#477050"),
+ie:tri("#169b62","#fff","#ff883e"),
+is:nordic("#02529c","#fff","#dc1e35"),
+it:tri("#009246","#fff","#ce2b37"),
+li:hor2("#002b7f","#ce1126")+'<rect x="5" y="2.5" width="4" height="3.5" fill="#ffd83d"/>',
+lt:hor("#fdb913","#006a44","#c1272d"),
+lu:hor("#ed2939","#fff","#00a1de"),
+lv:'<rect width="30" height="20" fill="#9e3039"/><rect y="8" width="30" height="4" fill="#fff"/>',
+mc:hor2("#ce1126","#fff"),
+md:tri("#0046ae","#ffd200","#cc092f")+'<ellipse cx="15" cy="10" rx="2.2" ry="3" fill="#a0522d"/>',
+me:'<rect width="30" height="20" fill="#d4af37"/><rect x="1" y="1" width="28" height="18" fill="#c40308"/><circle cx="15" cy="10" r="3" fill="#d4af37"/>',
+mk:'<rect width="30" height="20" fill="#d82126"/><g stroke="#f8e92e" stroke-width="1.6"><path d="M15 10L0 0M15 10L30 0M15 10L0 20M15 10L30 20M15 10V0M15 10V20M15 10H0M15 10H30"/></g><circle cx="15" cy="10" r="3.4" fill="#d82126" stroke="#f8e92e" stroke-width="1"/>',
+mt:'<rect width="15" height="20" fill="#fff"/><rect x="15" width="15" height="20" fill="#cf142b"/><path d="M4 2.5h3v1.8h1.8v3H7v1.8H4V7.3H2.2v-3H4z" fill="#bbb"/>',
+nl:hor("#ae1c28","#fff","#21468b"),
+no:nordic("#ba0c2f","#fff","#00205b"),
+pl:hor2("#fff","#dc143c"),
+pt:'<rect width="30" height="20" fill="#f00"/><rect width="12" height="20" fill="#060"/><circle cx="12" cy="10" r="3.4" fill="#ffe000"/><circle cx="12" cy="10" r="1.7" fill="#fff" stroke="#f00" stroke-width=".6"/>',
+ro:tri("#002b7f","#fcd116","#ce1126"),
+rs:hor("#c6363c","#0c4076","#fff")+'<path d="M8.5 5.5h5v4c0 2-2.5 3-2.5 3s-2.5-1-2.5-3z" fill="#c6363c" stroke="#ddb94b" stroke-width=".5"/>',
+ru:hor("#fff","#0039a6","#d52b1e"),
+se:nordic("#006aa7","#fecc00"),
+si:hor("#fff","#005da4","#ed1c24")+'<path d="M4.6 2.6h5.8v3.6c0 2-2.9 3.4-2.9 3.4s-2.9-1.4-2.9-3.4z" fill="#005da4" stroke="#ed1c24" stroke-width=".5"/><path d="M5.3 6.6l1.6-2 .8.9.8-1.2 1.6 2.3z" fill="#fff"/><path d="M5.4 7.3q.6-.5 1.2 0t1.2 0 1.2 0 .8 0M5.6 8q.6-.5 1.2 0t1.2 0 1.2 0" stroke="#fff" stroke-width=".35" fill="none"/><circle cx="6.5" cy="3.4" r=".4" fill="#ffdd00"/><circle cx="8.5" cy="3.4" r=".4" fill="#ffdd00"/><circle cx="7.5" cy="2.9" r=".4" fill="#ffdd00"/>',
+sk:hor("#fff","#0b4ea2","#ee1c25")+'<path d="M6 3.5h9v7c0 3.5-4.5 6-4.5 6s-4.5-2.5-4.5-6z" fill="#ee1c25" stroke="#fff" stroke-width=".8"/><path d="M6.3 11.2q2.2-2.7 4.2-.2 2-2.5 4.2.2c-.4 2.3-2.2 3.8-4.2 4.8-2-1-3.8-2.5-4.2-4.8z" fill="#0b4ea2"/><path d="M10.5 5v6.5M8.7 6.6h3.6M8.2 8.6h4.6" stroke="#fff" stroke-width="1.1"/>',
+sm:hor2("#fff","#5eb6e4")+'<circle cx="15" cy="10" r="2" fill="#f2c200"/>',
+tr:'<rect width="30" height="20" fill="#e30a17"/><circle cx="11" cy="10" r="5" fill="#fff"/><circle cx="12.4" cy="10" r="4" fill="#e30a17"/><polygon points="17.5,7.8 18.2,9.5 20,9.5 18.6,10.6 19.1,12.3 17.5,11.3 15.9,12.3 16.4,10.6 15,9.5 16.8,9.5" fill="#fff"/>',
+ua:hor2("#0057b7","#ffd700"),
+va:'<rect width="15" height="20" fill="#ffe000"/><rect x="15" width="15" height="20" fill="#fff"/><path d="M19 6l5 6M24 6l-5 6" stroke="#9a9a9a" stroke-width="1.3"/>',
+xk:'<rect width="30" height="20" fill="#244aa5"/><path d="M8.5 12.5l2.5-3 3-1 2.5 1 3-.5 2.5 2.5-1 2.5-4 1.5-3.5-.5z" fill="#d0a650"/><g fill="#fff"><circle cx="8" cy="5.5" r=".9"/><circle cx="10.5" cy="4.2" r=".9"/><circle cx="13" cy="3.5" r=".9"/><circle cx="17" cy="3.5" r=".9"/><circle cx="19.5" cy="4.2" r=".9"/><circle cx="22" cy="5.5" r=".9"/></g>'
+};
 var PROJECTS=[];
 function P(cc,city,title,from,to,deadline,x){PROJECTS.push({id:cc+"|"+title+"|"+from,cc:cc,city:city,title:title,from:from,to:to,deadline:deadline,x:x||{}})}
 P("nl","Eindhoven","BioArt Village - Solidarity February / March","02.02.2027","01.04.2027","",{link:"https://youth.europa.eu/solidarity/opportunity/55424_en"});
